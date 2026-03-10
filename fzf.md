@@ -33,8 +33,7 @@ The status bar is highly customized with:
 ## Integrations (Overlaps)
 
 - **[FZF](fzf)**: Used for URL searching and session/window management within Tmux.
-- **Neovim**: Integrates with Neovim through `vim-tmux-navigator` for fluid movement across both tools.
-- **Docs**: [Tmux Wiki](https://github.com/tmux/tmux/wiki) | [Neovim Docs](https://neovim.io/doc/)
+- **Docs**: [Tmux Wiki](https://github.com/tmux/tmux/wiki)
 
 ---
 [Home](home)

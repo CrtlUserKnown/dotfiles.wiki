@@ -15,7 +15,6 @@ This project is a collection of configuration files (dotfiles) for macOS, manage
 
 ## Quick Links
 - [Tmux Official Documentation](https://github.com/tmux/tmux/wiki)
-- [Neovim Official Documentation](https://neovim.io/doc/)
 
 ---
 *Created by CrtlUserUnknown*

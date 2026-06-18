@@ -1,39 +1,52 @@
-# TMUX Configuration
+# FZF Configuration
 
-Tmux serves as the primary environment for multi-window development and terminal management.
+[FZF](https://github.com/junegunn/fzf) is a general-purpose fuzzy finder deeply integrated into the shell experience.
 
-## Key Changes
+## Default Command
 
-- **Prefix Key**: Rebound from `C-b` to `C-a` for better ergonomics.
-- **Mouse Support**: Fully enabled for pane selection, resizing, and scrolling.
-- **Window/Pane Index**: Starts at `1` (instead of `0`) for easier switching with number keys.
-- **Split Keybindings**:
-  - `/`: Vertical split (side-by-side)
-  - `-`: Horizontal split (top-bottom)
-- **Popup Management**: 
-  - `p`: Opens a centered popup shell (80% width/height).
-  - `M-Escape`: Force-closes the popup.
+Uses `fd` for fast, recursive file searching (hidden files included, `.git` excluded):
 
-## TPM Plugins
+```
+fd --type f --hidden --follow --exclude .git
+```
 
-- **[tpm](https://github.com/tmux-plugins/tpm)**: The Tmux Plugin Manager.
-- **[tmux-resurrect](https://github.com/tmux-plugins/tmux-resurrect)**: Persist and restore Tmux sessions.
-- **[vim-tmux-navigator](https://github.com/christoomey/vim-tmux-navigator)**: Seamless navigation between Tmux panes and Neovim splits.
-- **[tmux-fzf](https://github.com/sainnhe/tmux-fzf)**: Use [fzf](fzf) to manage Tmux sessions, windows, and more.
-- **[tmux-fzf-url](https://github.com/wfxr/tmux-fzf-url)**: Fast URL opening from the terminal buffer via [fzf](fzf).
-- **[rose-pine/tmux](https://github.com/rose-pine/tmux)**: Applied the Rose Pine theme for a consistent look.
+## Preview Window
 
-## Custom Status Bar
+File previews are powered by `bat` with syntax highlighting and line numbers.
 
-The status bar is highly customized with:
-- **Left**: Current session name and window count.
-- **Right**: Current Git branch, active directory name, and local time.
-- **Colors**: Uses a custom **Rose Pine** palette.
+- **File preview:** `bat --style=numbers --color=always {}`
+- **Directory preview:** `tree -C {} | head -200`
+- **History preview:** Raw command text (3-line wrap)
+
+## Keybindings
+
+| Binding | Action |
+|---|---|
+| `Ctrl-T` | Insert file path into command line |
+| `Alt-C` | `cd` into selected directory |
+| `Ctrl-R` | Search shell history |
+| `Alt-Enter` | Open selected file in Neovim (from FZF) |
+
+## fzf-tab Integration
+
+Replaces standard Zsh completions with FZF-powered fuzzy selection:
+
+- **Tab completion**: All commands, arguments, and paths use FZF for interactive selection.
+- **CD preview**: Shows directory contents via `eza` when tab-completing `cd`.
+- **Zoxide preview**: Directory preview when completing `z` (zoxide) paths.
+- **File preview**: Shows file contents via `bat` during tab completion.
+- **Command preview**: Shows man page / path info for command completions.
+- **Group switching**: `<` and `>` keys switch between completion groups.
+
+## Color Scheme
+
+Custom Rose Pine-inspired color palette applied to both FZF and fzf-tab.
 
 ## Integrations (Overlaps)
 
-- **[FZF](fzf)**: Used for URL searching and session/window management within Tmux.
-- **Docs**: [Tmux Wiki](https://github.com/tmux/tmux/wiki)
+- **[BAT](bat)**: Primary file previewer for FZF.
+- **[ZSH](zsh)**: Keybindings and fzf-tab integration are configured in `.zshrc`.
+- **[eza](https://eza.rocks/)**: Directory previews in fzf-tab.
 
 ---
 [Home](home)

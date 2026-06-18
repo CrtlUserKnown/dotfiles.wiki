@@ -1,40 +1,42 @@
 # TMUX Configuration
 
-Tmux serves as the primary environment for multi-window development and terminal management.
+> **Note:** Tmux has been removed from the dotfiles project as of v1.2.0 (2026-06-17).
+> The configuration files and TPM plugin manager are no longer maintained in this repo.
+> Users who wish to use tmux can install it via Homebrew (`brew install tmux`) and
+> configure it independently.
 
-## Key Changes
+## Historical Configuration
+
+When tmux was part of this project, the following changes were in place:
 
 - **Prefix Key**: Rebound from `C-b` to `C-a` for better ergonomics.
 - **Mouse Support**: Fully enabled for pane selection, resizing, and scrolling.
-- **Window/Pane Index**: Starts at `1` (instead of `0`) for easier switching with number keys.
+- **Window/Pane Index**: Starts at `1` (instead of `0`).
 - **Split Keybindings**:
   - `/`: Vertical split (side-by-side)
   - `-`: Horizontal split (top-bottom)
-- **Popup Management**: 
+- **Popup Management**:
   - `p`: Opens a centered popup shell (80% width/height).
   - `M-Escape`: Force-closes the popup.
 
-## TPM Plugins
+### TPM Plugins (Removed)
+- **tpm**: The Tmux Plugin Manager.
+- **tmux-resurrect**: Persist and restore Tmux sessions.
+- **vim-tmux-navigator**: Seamless navigation between Tmux panes and Neovim splits.
+- **tmux-fzf**: Use FZF to manage Tmux sessions and windows.
+- **tmux-fzf-url**: Fast URL opening from the terminal buffer via FZF.
+- **rose-pine/tmux**: Rose Pine theme.
 
-- **[tpm](https://github.com/tmux-plugins/tpm)**: The Tmux Plugin Manager.
-- **[tmux-resurrect](https://github.com/tmux-plugins/tmux-resurrect)**: Persist and restore Tmux sessions.
-- **[vim-tmux-navigator](https://github.com/christoomey/vim-tmux-navigator)**: Seamless navigation between Tmux panes and Neovim splits.
-- **[tmux-fzf](https://github.com/sainnhe/tmux-fzf)**: Use [fzf](fzf) to manage Tmux sessions, windows, and more.
-- **[tmux-fzf-url](https://github.com/wfxr/tmux-fzf-url)**: Fast URL opening from the terminal buffer via [fzf](fzf).
-- **[rose-pine/tmux](https://github.com/rose-pine/tmux)**: Applied the Rose Pine theme for a consistent look.
+### Custom Status Bar
 
-## Custom Status Bar
-
-The status bar is highly customized with:
+The status bar was highly customized with:
 - **Left**: Current session name and window count.
 - **Right**: Current Git branch, active directory name, and local time.
-- **Colors**: Uses a custom **Rose Pine** palette.
+- **Colors**: Used a custom Rose Pine palette.
 
-## Integrations (Overlaps)
+## Remnants
 
-- **[FZF](fzf)**: Used for URL searching and session/window management within Tmux.
-- **Neovim**: Integrates with Neovim through `vim-tmux-navigator` for fluid movement across both tools.
-- **Docs**: [Tmux Wiki](https://github.com/tmux/tmux/wiki) | [Neovim Docs](https://neovim.io/doc/)
+The `mux` alias still exists (points to `tmux`) and the [Brewfile](brewfile) still lists `brew "tmux"` for users who install tmux independently.
 
 ---
 [Home](home)

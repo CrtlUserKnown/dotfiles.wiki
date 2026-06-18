@@ -1,38 +1,59 @@
 # ZSH Configuration
 
-The ZSH shell is the backbone of the developer experience in this project, featuring custom aliases, sophisticated functions, and high-quality syntax highlighting.
+The ZSH shell is the backbone of the developer experience in this project, featuring custom aliases, sophisticated functions, and a rich plugin ecosystem.
 
 ## Key Changes
 
-- **Homebrew Integration**: Automatically initializes Homebrew on shell startup.
-- **Enhanced History**: Configured with a 10,000-line history file, sharing history across sessions and ignoring duplicates.
-- **Completion System**: Rich completion styling with menu selection and case-insensitive matching.
-- **Theme**: Uses the `charModel` theme for a clean, informative prompt.
-- **Syntax & Suggestions**: Loaded via `zsh-syntax-highlighting` and `zsh-autosuggestions` from Homebrew.
-- **Auto-LS Hook**: Automatically runs `ls` when navigating into `.config` or `development` directories.
+- **Homebrew Integration**: Automatically initialized on shell startup.
+- **Enhanced History**: 10,000-line history file, shared across sessions, duplicates ignored.
+- **Completion System**: Replaced standard `compinit` completions with `fzf-tab` for fuzzy-find powered tab completion.
+- **Theme**: Custom `charModel` prompt — adapts display based on whether running inside tmux.
+- **Plugins** (via Homebrew): `zsh-syntax-highlighting`, `zsh-autosuggestions`, `zsh-history-substring-search`.
+- **Auto-LS Hook**: Automatically lists directory contents when entering `~/.config` or `~/development`.
+
+## Developer Mode
+
+Auto-enables for the repo author (`$USER == "christian"`). When active:
+- Skips daily update prompts.
+- Enables `brew-sync.zsh` — automatically regenerates the Brewfile on `brew install`/`uninstall`/`tap`/`untap`.
+
+## Auto-Update
+
+An `update-check.zsh` script runs once per day in interactive shells. If new commits are detected upstream, the user is prompted to pull and re-symlink all configurations (bat, fastfetch, ghostty, tmux, zsh).
 
 ## Custom Aliases
 
-Commonly used aliases include:
-- `ls`, `ll`, `lla`: Uses `eza` for better file listings with icons and colors.
-- `mux`: Alias for `tmux`.
-- `f`: Quick access to `fzf`.
-- **Suffix Aliases**: Automatically opens `.md`, `.rs`, `.py`, `.c`, etc., in Neovim when executed directly.
+| Alias | Command | Description |
+|---|---|---|
+| `ls`, `la`, `ll`, `lla` | `eza` | File listings with colors/icons |
+| `cls` | `clear` | Clear terminal |
+| `reload` | `source ~/.zshrc` | Reload ZSH config |
+| `y` | `yazi` | Terminal file manager |
+| `f` | `fzf` | Fuzzy finder |
+| `b` | `btop` | Resource monitor |
+| `mux` | `tmux` | Tmux (if installed) |
+| `lz` | `lazygit` | Git TUI |
+| `opc` | `opencode` | AI coding assistant |
+| `llama` | `ollama` | Local LLM runner |
+| **Suffix aliases** | `$EDITOR` | `.md`, `.rs`, `.swift`, `.py`, `.c`, `.cr` open in Neovim |
 
-## Powerful Functions
+## Functions
 
-- `commands`: Lists all available commands, with a `custom` flag to show user-defined aliases and functions.
-- `config`: An interactive menu to quickly edit ZSH, Tmux, Ghostty, or Aliases.
-- `create`: Scaffolds new projects for Swift, Java/Maven, Rust/Cargo, Crystal, or Git.
-- `attach`: Uses [FZF](fzf) to interactively select and attach to a Tmux session.
-- `duplicate`: Safely clones files or folders.
-- `download`: Intelligent downloader using either `curl` or `wget`.
+- `commands` — Lists system commands (via `fzf` with man page preview); `commands custom` shows categorized user aliases and functions.
+- `config` — Interactive menu to edit ZSH, Ghostty, or Aliases configuration files.
+- `create` — Scaffolds new Swift, Java/Maven, Rust/Cargo, or Git projects.
+- `attach` — FZF-powered tmux session attacher (requires tmux).
+- `duplicate` — Safely clones files or folders with optional rename.
+- `download` — Downloads URLs via `curl` or `wget`.
 
 ## Integrations (Overlaps)
 
-- **[FZF](fzf)**: Deeply integrated with custom search commands (`fd`) and preview windows.
-- **[BAT](bat)**: Used as the default previewer for file searches in FZF.
-- **Editor**: Sets Neovim (`nvim`) as the default `$EDITOR` and `$VISUAL`.
+- **[FZF](fzf)**: Deeply integrated via `fzf-tab` for completions and custom previews.
+- **[BAT](bat)**: Used as the default file previewer.
+- **[Fastfetch](https://github.com/fastfetch-cli/fastfetch)**: Runs on interactive shell start (cached per session).
+- **Editor**: Neovim as `$EDITOR` and `$VISUAL`.
+- **[Zoxide](https://github.com/ajeetdsouza/zoxide)**: Smarter `cd` with FZF integration.
+- **[Carapace](https://carapace.sh/)**: Shell completion framework loaded for additional completions.
 
 ---
 [Home](home)

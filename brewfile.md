@@ -1,56 +1,32 @@
-# Brewfile Configuration
+# Package Management
 
-The `Brewfile` (located in `assets/Brewfile`) contains a declarative list of all Homebrew packages, casks, and taps required to reproduce this environment. In developer mode, it is **auto-synced** — any `brew install`/`uninstall` automatically regenerates the Brewfile.
+The `Brewfile` has been **removed** as of v1.4.0. All dependencies are now declared as a structured `Dep` list in [`dots.py`](https://github.com/CtrlUserKnown/dotfiles/blob/main/src/zsh/zsh/dots.py), which supports Homebrew (macOS), DNF (Fedora), and APT (Debian/Ubuntu).
 
-## Brew Sync
+## `dots.py` Dependency System
 
-A custom `brew-sync.zsh` hook wraps the `brew` command. When `DEVELOPER_MODE` is active, running `brew install`, `uninstall`, `tap`, or `untap` automatically runs `brew bundle dump --force` to update the Brewfile. Go and Cargo entries are preserved during the sync.
+Dependencies are defined in three tiers:
 
-## Package Highlights
+| Category   | Included | Examples |
+|------------|----------|----------|
+| **Required** | Always installed | eza, bat, fzf, fastfetch, zoxide, neovim |
+| **Optional** | Prompted during setup | herdr, btop, lazygit, yazi, carapace |
+| **Personal** | Prompted during setup | go, rust, crystal, lua, docker, ffmpeg, rectangle, maccy, blender |
 
-### Taps
-- `charmbracelet/tap` — Gum, Crush
-- `jandedobbeleer/oh-my-posh`
-- `joshmedeski/sesh`
-- `sinelaw/fresh`
+Install them via the CLI:
 
-### Shell & Terminal
-- **[ZSH](zsh)**: With autosuggestions, syntax highlighting, history-substring-search, and completions.
-- **Ghostty**: GPU-accelerated terminal emulator.
-- **zoxide**: Smarter `cd` command.
-- **fzf**: Fuzzy finder.
-- **carapace**: Shell completion framework.
+```bash
+python3 ~/.config/zsh/dots.py --install-deps       # required
+python3 ~/.config/zsh/dots.py --install-optional   # optional
+python3 ~/.config/zsh/dots.py --install-personal   # personal
+```
 
-### CLI Utilities
-- **[FZF](fzf)**: Fuzzy finder.
-- **[BAT](bat)**: Syntax-highlighted cat.
-- **eza**: Modern `ls` replacement.
-- **fd / ripgrep**: Fast searching tools used as backends for FZF.
-- **yazi**: Terminal file manager.
-- **btop**: Resource monitor.
-- **glow**: Markdown rendering.
-- **lazygit**: Git TUI.
+## Health Checks
 
-### Development Tools
-- **Neovim**: Core text editor.
-- **Python 3.13**, **Ruby 3.4**, **Go**, **Rust**, **Crystal**, **Java/Maven**, **Swift**
-- **LLVM**, **cmake**, **ninja**
-- **gh** (GitHub CLI), **gum**, **crush**
-- **typst**: Typesetting system
-- **yt-dlp**, **ffmpeg**: Media tools
+Check which tools are installed from the command line:
 
-### Essential Casks
-- **Ghostty**: Primary terminal emulator.
-- **Maccy**: Clipboard manager.
-- **Rectangle**: Window management.
-- **OBS**: Screen recording.
-- **Warp**: Alternative terminal.
-- **localsend**: File sharing.
-- **font-symbols-only-nerd-font**
-
-### Additional
-- **Go entry:** `gopls` (Go language server)
-- **Cargo entry:** `rustlings` (Rust learning exercises)
+```bash
+python3 ~/.config/zsh/dots.py --health
+```
 
 ## Per-Package Timeouts
 

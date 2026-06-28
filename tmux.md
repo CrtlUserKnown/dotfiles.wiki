@@ -36,7 +36,7 @@ The status bar was highly customized with:
 
 ## Remnants
 
-The `mux` alias still exists (points to `tmux`) and the [Brewfile](brewfile) still lists `brew "tmux"` for users who install tmux independently.
+The `mux` alias now points to `herdr` (declared as an optional dependency in `dots.py`). Users who prefer tmux can install it via Homebrew (`brew install tmux`) independently.
 
 ---
 [Home](home)

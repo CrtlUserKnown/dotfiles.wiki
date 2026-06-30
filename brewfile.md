@@ -2,6 +2,19 @@
 
 The `Brewfile` has been **removed** as of v1.4.0. All dependencies are now declared as a structured `Dep` list in [`dots.py`](https://github.com/CtrlUserKnown/dotfiles/blob/main/src/zsh/zsh/dots.py), which supports Homebrew (macOS), DNF (Fedora), and APT (Debian/Ubuntu).
 
+## Symlinks
+
+`dots.py --repair-symlinks` manages the following symlinks:
+
+| Target | Source |
+|--------|--------|
+| `~/.config/zsh/` | `src/zsh/zsh/` |
+| `~/.zshrc` | `src/zsh/.zshrc` |
+| `~/.config/bat/` | `src/bat/` |
+| `~/.config/fastfetch/` | `src/fastfetch/` |
+| `~/.config/ghostty/` | `src/ghostty/` |
+| `~/.config/herdr/` | `src/herdr/` |
+
 ## `dots.py` Dependency System
 
 Dependencies are defined in three tiers:

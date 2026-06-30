@@ -36,7 +36,7 @@ The status bar was highly customized with:
 
 ## Remnants
 
-The `mux` alias now points to `herdr` (declared as an optional dependency in `dots.py`). Users who prefer tmux can install it via Homebrew (`brew install tmux`) independently.
+The `mux` alias now points to `herdr` (declared as an optional dependency in `dots.py`). Herdr is managed via `src/herdr/config.toml` (symlinked to `~/.config/herdr/config.toml`) with `allow_nested = true` for launching herdr from inside herdr-managed panes. On SSH connections, the SSM TUI sets `HERDR_AUTOSTART=1` to suppress nested herdr, and `.zshrc` auto-launches herdr on SSH start (`herdr; exit` so the session survives if herdr crashes). Users who prefer tmux can install it via Homebrew (`brew install tmux`) independently.
 
 ---
 [Home](home)

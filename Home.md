@@ -1,49 +1,39 @@
-# Welcome to the Dots Wiki
+# dots Wiki
 
-This wiki documents the [CtrlUserKnown/dotfiles](https://github.com/CtrlUserKnown/dotfiles) project — a collection of configuration files for macOS, managed via Homebrew and structured for easy maintenance and portability.
+**dots** is a fast, cross-platform **dotfiles manager** with an interactive TUI, written in Rust. It installs your tools, wires up symlinks GNU Stow–style, applies premade app configs, keeps everything healthy, and updates itself — on macOS (Homebrew) and Linux (`apt`/`dnf`).
 
-**Current Release:** [v1.5.4](https://github.com/CtrlUserKnown/dotfiles)
+**Repository:** [CtrlUserKnown/dots](https://github.com/CtrlUserKnown/dots) · **Releases:** [latest](https://github.com/CtrlUserKnown/dots/releases/latest)
 
-## Overview
+> **dots is the tool, not the dotfiles.** Your actual config files live in a
+> separate repo of your own. `dots` manages the symlinks between that repo and
+> your `$HOME`, so nothing about your configs is baked into this tool.
 
-This project automates the setup of a modern terminal workflow with a focus on performance, consistency, and developer experience. It features automated dependency management, symlinking, and an interactive TUI for day-to-day dotfiles management.
+## What it does
 
-### Core Programs
-- **[ZSH](zsh)**: The primary shell with custom aliases, functions, prompt theme, and plugins.
-- **[Ghostty](https://ghostty.org/)**: Modern GPU-accelerated terminal emulator with built-in theme picker.
-- **[Herdr](https://github.com/ctrluserknown/herdr)**: Terminal multiplexer with SSH-aware auto-launch and nested session support.
-- **[FZF](fzf)**: Fuzzy finder with `fzf-tab` integration for completions.
-- **[BAT](bat)**: Syntax-highlighted file previewing.
-- **[Fastfetch](https://github.com/fastfetch-cli/fastfetch)**: System information display.
-- **[SSM](zsh)**: SSH session manager TUI — manage, connect, and update dotfiles on remote hosts.
-- **[dots.py](https://github.com/CtrlUserKnown/dotfiles/blob/main/src/zsh/zsh/dots.py)**: Dotfiles manager — TUI and CLI for health checks, theme selection, settings, git operations, and dependency management.
+- **Interactive TUI** — run `dots` with no arguments for a dashboard covering symlink health, installed tools, shell plugins, app configs, updates, and live network status. Supports keyboard and mouse navigation.
+- **Scriptable CLI** — every action is also a subcommand (`dots health`, `dots install`, `dots link`, …).
+- **Symlink management** — declare your links in `~/.dots/links.toml` (explicit links or GNU Stow–style folding), then create and repair them idempotently, with automatic backups.
+- **Cross-platform installs** — one dependency list, resolved per platform via Homebrew, `apt`, or `dnf`.
+- **Premade configs** — bundled starter configs for Ghostty, Neovim, and opencode.
+- **Portable profiles** — export your setup to `personal.json` and re-import it on another machine, locally or from GitHub.
+- **Self-updating** — built-in update checker and one-command upgrade that re-repairs symlinks after pulling.
+- **Network monitor** — live dashboard pane showing connectivity, latency, network name, DNS servers, and VPN status.
+- **Single static binary** — pure-Rust TLS, no OpenSSL/keychain, optimized for size.
 
-### Key Features
-- **`dots` Command:** Interactive TUI — run `dots` to check health, pick a Ghostty theme, manage settings, edit configs, add aliases, run git operations, and more.
-- **Settings:** Toggle features on/off (auto-updates, shell greeting) and configure update interval (hourly to weekly) from the `dots` TUI.
-- **Auto-Update:** Background check respects settings — configurable frequency, respects `update_check` toggle, uses semver comparison to avoid unnecessary prompts.
-- **Manual Update Check:** Trigger an immediate update check from the `dots` settings menu or from the SSM TUI (`u` key).
-- **Greeting Toggle:** Show/hide fastfetch system info on shell start via `dots` → Settings.
-- **Package Tiers:** Dependencies are organized as required, optional, and personal — you choose what to install during setup.
-- **Cross-Platform Deps:** `dots.py` supports Homebrew (macOS), DNF (Fedora), and APT (Debian/Ubuntu).
-- **Developer Mode:** Create `~/.dots/.developer` to opt out of update prompts and unlock advanced menu items (edit configs, add alias, git, logs, reset).
-- **Resilient Setup:** Timeout logic and shallow clone fallbacks in `setup.sh`.
-- **SSM Update View:** SSH session manager includes an update view (`u`) that can fetch and pull dotfiles directly from a remote session.
+## Documentation
 
-### Themes
-- **Ghostty:** Pick from 200+ built-in themes via `dots` → Theme. Includes [noir-cat](https://github.com/CtrlUserKnown/dotfiles/blob/main/src/ghostty/themes/noir-cat) and [knew-pines](https://github.com/CtrlUserKnown/dotfiles/blob/main/src/ghostty/themes/knew-pines) configs.
-- **ZSH:** Custom `charModel` prompt theme with SSH awareness (shows `∧` in remote sessions).
-- **Bat:** Rose Pine, Rose Pine Moon, and Rose Pine Dawn color schemes.
-- **Fastfetch:** Custom crab ASCII art with magenta-accented display.
-
-### Configurations
-- **[Herdr](https://github.com/ctrluserknown/herdr):** `config.toml` with `allow_nested = true` for launching herdr from inside herdr-managed panes.
-- **SSH:** SSM sets `HERDR_AUTOSTART=1` on connections to suppress nested herdr on remote hosts.
-
-## Quick Links
-- [GitHub Repository](https://github.com/CtrlUserKnown/dotfiles)
-- [Ghostty Documentation](https://ghostty.org/docs)
-- [Fastfetch Documentation](https://github.com/fastfetch-cli/fastfetch)
+| Page | Contents |
+|---|---|
+| [Installation](Installation) | Install script, building from source, uninstall |
+| [CLI Reference](CLI-Reference) | Every subcommand and flag |
+| [Interactive TUI](Interactive-TUI) | The dashboard and its screens |
+| [Managing Symlinks](Managing-Symlinks) | `links.toml`, explicit links, and Stow folding |
+| [Dependencies](Dependencies) | The Required / Optional / Dev package tiers |
+| [Premade Configs](Premade-Configs) | Bundled Ghostty / Neovim / opencode configs |
+| [Profiles](Profiles) | Exporting and importing `personal.json` |
+| [Configuration](Configuration) | `settings.toml` and the `~/.personal` layer |
+| [Updating](Updating) | How update checks and upgrades work |
+| [Development](Development) | Building, testing, and project layout |
 
 ---
-*Created by CtrlUserKnown / Charlynder*
+*Maintained by CtrlUserKnown / Charlynder*
